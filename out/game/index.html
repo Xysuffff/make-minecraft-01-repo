@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>HOLLOWFALL</title>
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #100d1a;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #stage {
+    position: relative;
+    width: 480px;
+    height: 270px;
+    transform-origin: center center;
+    box-shadow: 0 0 0 1px rgba(255, 214, 170, 0.08), 0 18px 60px rgba(0, 0, 0, 0.55);
+    background: #1b1730;
+  }
+  #game {
+    display: block;
+    width: 480px;
+    height: 270px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #1b1730;
+    cursor: crosshair;
+  }
+  #game:focus { outline: none; }
+  .fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: #ffd6aa;
+    font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="480" height="270" tabindex="0" aria-label="HOLLOWFALL, a side-view voxel island where gravity flips">
+    <div class="fallback">HOLLOWFALL needs a browser with canvas support.</div>
+  </canvas>
+</div>
+<noscript>
+  <p style="color:#ffd6aa;font-family:monospace;text-align:center">
+    HOLLOWFALL is a small JavaScript game. Please enable JavaScript.
+  </p>
+</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
